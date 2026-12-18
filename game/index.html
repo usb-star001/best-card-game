@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLASSHOUSE — every card you play cracks a card in their hand</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app" aria-label="GLASSHOUSE card game">
+  <header id="topbar">
+    <div class="brand">🪟 GLASSHOUSE</div>
+    <div class="hook">Every card you play cracks a card in their hand — play your cracked cards to save them, or let them leak and shatter.</div>
+    <div class="topbtns">
+      <button id="muteBtn" type="button">🔊 Sound on</button>
+      <button id="restartBtn" type="button">↻ New game</button>
+    </div>
+  </header>
+
+  <section id="aiZone" class="zone">
+    <div class="sideHead">
+      <span class="avatar aiAv">🕶️</span>
+      <div>
+        <div class="sideName">THE GLAZIER <span class="aiTag">AI · 4-rule</span></div>
+        <div class="lifeBar"><div id="aiLifeFill" class="lifeFill aiFill"></div><span id="aiLifeText" class="lifeText"></span></div>
+      </div>
+      <div id="aiMeta" class="meta"></div>
+    </div>
+    <div id="aiHand" class="hand aiHand" aria-label="Opponent hand"></div>
+  </section>
+
+  <section id="tableZone">
+    <div class="paneBox">
+      <div class="paneLabel">TABLE PANE · light</div>
+      <div id="paneNow" class="paneNow">NORTH</div>
+      <div class="paneNote">Match the pane: +4 power, mend 1 crack</div>
+      <div id="turnBox" class="turnBox"></div>
+    </div>
+    <div class="playedBox">
+      <div class="playedCol"><div class="playedLabel">GLAZIER PLAYED</div><div id="aiPlayed" class="playedSlot"></div></div>
+      <div class="vs">⚔️</div>
+      <div class="playedCol"><div class="playedLabel">YOU PLAYED</div><div id="playerPlayed" class="playedSlot"></div></div>
+    </div>
+    <div class="logBox">
+      <div class="paneLabel">GLASS LOG</div>
+      <ul id="log"></ul>
+    </div>
+  </section>
+
+  <div id="prompt" role="status" aria-live="polite"></div>
+
+  <section id="playerZone" class="zone">
+    <div class="sideHead">
+      <span class="avatar plAv">🧑</span>
+      <div>
+        <div class="sideName">YOU</div>
+        <div class="lifeBar"><div id="playerLifeFill" class="lifeFill plFill"></div><span id="playerLifeText" class="lifeText"></span></div>
+      </div>
+      <div id="playerMeta" class="meta"></div>
+    </div>
+    <div id="playerHand" class="hand playerHand" aria-label="Your hand"></div>
+    <div class="keys">🖱️ Click a card &nbsp;·&nbsp; ⌨️ ← → select · Enter / Space confirm · R new game</div>
+  </section>
+
+  <div id="overlay">
+    <div id="overlayCard">
+      <div id="ovKicker">A CARD DUEL IN A GLASS HOUSE</div>
+      <h1 id="ovTitle">GLASSHOUSE</h1>
+      <p id="ovHook">Every card you play cracks a card in their hand — play your cracked cards to save them, or let them leak life and shatter into their neighbours.</p>
+      <div id="ovStats" class="ovStats"></div>
+      <div id="ovHow" class="ovHow"></div>
+      <div class="ovBtns">
+        <button id="playBtn" type="button">▶ Play — crack their hand</button>
+        <label class="seedLab">Seed <input id="seedInput" type="number" value="42"></label>
+      </div>
+    </div>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
